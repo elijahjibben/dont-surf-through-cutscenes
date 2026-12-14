@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version '1.7-SNAPSHOT'
+	id 'fabric-loom' version '1.14.10'
 	id 'maven-publish'
 }
 
@@ -11,11 +11,10 @@ base {
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+	maven {
+		url = "https://api.modrinth.com/maven"
+		content { includeGroup "maven.modrinth" }
+	}
 }
 
 dependencies {
@@ -24,9 +23,15 @@ dependencies {
 	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-	
+	// Modrinth version IDs identify the Fabric builds for 1.21.11.
+	def wynntils = "maven.modrinth:wynntils:tFktnDRc" // 4.2.22
+	modCompileOnly wynntils
+	modCompileOnly "maven.modrinth:shoulder-surfing-reloaded:KECojIB2" // 5.3.0
+
+	testImplementation wynntils
+	testImplementation "org.junit.jupiter:junit-jupiter:5.12.2"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.12.2"
 }
 
 processResources {
@@ -74,3 +79,5 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+
+test { useJUnitPlatform() }
