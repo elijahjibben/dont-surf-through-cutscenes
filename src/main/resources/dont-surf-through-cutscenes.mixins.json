@@ -2,9 +2,10 @@
 	"required": true,
 	"package": "com.jibben.dontsurfthroughcutscenes.mixin",
 	"compatibilityLevel": "JAVA_21",
-	"mixins": [
-	],
 	"injectors": {
 		"defaultRequire": 1
-	}
+	},
+	"client": [
+		"ShoulderSurfingMixin"
+	]
 }

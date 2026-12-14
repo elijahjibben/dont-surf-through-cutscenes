@@ -3,19 +3,19 @@
 	"id": "dont-surf-through-cutscenes",
 	"version": "${version}",
 	"name": "Don't Surf Through Cutscenes!",
-	"description": "A Wynncraft mod that forces first person perspective during cutscenes",
+	"description": "Temporarily switches to first person for cutscenes, death animations and Wynncraft character selection.",
 	"authors": [
 		"quikjay"
 	],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/dont-surf-through-cutscenes!",
+		"homepage": "https://modrinth.com/mod/dont-surf-through-cutscenes",
 		"sources": "https://github.com/elijahjibben/dont-surf-through-cutscenes"
 	},
 	"license": "LGPL-3.0",
 	"icon": "assets/dont-surf-through-cutscenes/icon.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
-		"main": [
+		"client": [
 			"com.jibben.dontsurfthroughcutscenes.DontSurfThroughCutscenes"
 		]
 	},
@@ -23,12 +23,13 @@
 		"dont-surf-through-cutscenes.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.15.11",
-		"minecraft": "~1.21",
+		"fabricloader": ">=0.18.4",
+		"minecraft": "1.21.11",
 		"java": ">=21",
 		"fabric-api": "*"
 	},
 	"suggests": {
-		"another-mod": "*"
+		"wynntils": "*",
+		"shouldersurfing": "*"
 	}
 }
