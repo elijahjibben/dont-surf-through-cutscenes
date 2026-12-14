@@ -5,9 +5,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.option.Perspective;
-import net.minecraft.world.GameMode;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.CameraType;
+import net.minecraft.world.level.GameType;
 
 public final class DontSurfThroughCutscenes implements ClientModInitializer {
     private static PerspectiveLock lock;
@@ -30,12 +30,12 @@ public final class DontSurfThroughCutscenes implements ClientModInitializer {
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             if (isLocked()) {
                 // Discard queued presses before vanilla can cycle or persist a new view.
-                while (client.options.togglePerspectiveKey.wasPressed()) {}
+                while (client.options.keyTogglePerspective.consumeClick()) {}
             }
         });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player == null || client.interactionManager == null) return;
-            lock.tick(client.interactionManager.getCurrentGameMode() == GameMode.SPECTATOR);
+            if (client.player == null || client.gameMode == null) return;
+            lock.tick(client.gameMode.getPlayerMode() == GameType.SPECTATOR);
         });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> lock.release());
     }
@@ -43,16 +43,16 @@ public final class DontSurfThroughCutscenes implements ClientModInitializer {
     private static final class VanillaCamera implements PerspectiveLock.Camera {
         @Override
         public Runnable captureRestoreAction() {
-            var options = MinecraftClient.getInstance().options;
-            Perspective saved = options.getPerspective();
-            return () -> options.setPerspective(saved);
+            var options = Minecraft.getInstance().options;
+            CameraType saved = options.getCameraType();
+            return () -> options.setCameraType(saved);
         }
 
         @Override
         public void ensureFirstPerson() {
-            var options = MinecraftClient.getInstance().options;
-            if (options.getPerspective() != Perspective.FIRST_PERSON) {
-                options.setPerspective(Perspective.FIRST_PERSON);
+            var options = Minecraft.getInstance().options;
+            if (options.getCameraType() != CameraType.FIRST_PERSON) {
+                options.setCameraType(CameraType.FIRST_PERSON);
             }
         }
     }

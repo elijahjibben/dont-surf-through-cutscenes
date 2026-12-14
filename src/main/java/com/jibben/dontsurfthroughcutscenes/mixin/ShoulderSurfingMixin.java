@@ -1,7 +1,7 @@
 package com.jibben.dontsurfthroughcutscenes.mixin;
 
 import com.jibben.dontsurfthroughcutscenes.DontSurfThroughCutscenes;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,7 +19,7 @@ abstract class ShoulderSurfingMixin {
     }, at = @At("HEAD"), cancellable = true, require = 0)
     private void dstc$holdFirstPerson(CallbackInfo ci) {
         if (DontSurfThroughCutscenes.isLocked()
-                && MinecraftClient.getInstance().options.getPerspective().isFirstPerson()) {
+                && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {
             ci.cancel();
         }
     }
