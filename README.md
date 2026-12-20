@@ -6,7 +6,7 @@ DSTC restores the view you were using once both character selection and spectato
 
 ## Compatibility
 
-- Fabric for Minecraft 1.21.11, Java 21 and Fabric API.
+- Fabric for Minecraft 26.4 and 26.4.1, Java 25 and Fabric API.
 - **Wynntils** is optional. Leave **Block Third Person** on or off. DSTC saves your view before Wynntils changes it. Without Wynntils, only the spectator behavior is available.
 - **Shoulder Surfing Reloaded** is optional. DSTC distinguishes shoulder view from vanilla rear and front views even with **Replace Third Person** disabled. Your usual camera settings still determine the startup view.
 
